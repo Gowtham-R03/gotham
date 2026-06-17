@@ -1,0 +1,309 @@
+.bmob {
+  position: relative;
+  width: 100%;
+  height: 300vh;
+  background: #05040a;
+}
+
+.bmob-sticky {
+  position: sticky;
+  top: 0;
+  height: 100vh;
+  overflow: hidden;
+  cursor: grab;
+}
+.bmob-sticky:active { cursor: grabbing; }
+
+.bmob-shake {
+  position: absolute;
+  inset: 0;
+  will-change: transform;
+}
+
+.bmob-canvas {
+  position: absolute;
+  inset: 0;
+  z-index: 1;
+}
+
+/* FROSTED GLASS PANE — revealed behind the doors, then shatters */
+.bmob-pane {
+  position: absolute;
+  inset: 0;
+  z-index: 3;
+  pointer-events: none;
+  background:
+    linear-gradient(135deg, rgba(255, 255, 255, 0.06) 0%, transparent 28%, transparent 72%, rgba(255, 255, 255, 0.04) 100%),
+    radial-gradient(ellipse 72% 72% at 50% 46%, rgba(22, 17, 12, 0.5), rgba(5, 4, 8, 0.82));
+  backdrop-filter: blur(12px) brightness(0.6) saturate(0.8);
+  -webkit-backdrop-filter: blur(12px) brightness(0.6) saturate(0.8);
+  will-change: opacity;
+}
+.bmob-pane::before {
+  content: "";
+  position: absolute;
+  inset: 0;
+  background: linear-gradient(115deg, transparent 42%, rgba(255, 228, 180, 0.07) 49%, transparent 57%);
+  mix-blend-mode: screen;
+}
+
+/* HANGAR DOORS */
+.bmob-doors {
+  position: absolute;
+  inset: 0;
+  z-index: 4;
+  overflow: hidden;
+  pointer-events: none;
+}
+.bmob-door {
+  position: absolute;
+  top: -2%;
+  bottom: -2%;
+  width: 52%;
+  will-change: transform;
+  background:
+    repeating-linear-gradient(
+      90deg,
+      rgba(255, 255, 255, 0.02) 0 2px,
+      rgba(0, 0, 0, 0.06) 2px 4px
+    ),
+    radial-gradient(ellipse 80% 100% at 50% 50%, #2a1f17 0%, #15100a 60%, #0a0805 100%);
+  box-shadow:
+    inset 0 0 90px rgba(0, 0, 0, 0.92),
+    inset 0 0 8px rgba(0, 0, 0, 0.85);
+}
+.bmob-door-l { left: 0; border-right: 2px solid #060403; }
+.bmob-door-r { right: 0; border-left: 2px solid #060403; }
+.bmob-door::after {
+  content: "";
+  position: absolute;
+  top: 0;
+  bottom: 0;
+  width: 22px;
+  background: repeating-linear-gradient(
+    45deg,
+    #ffb83a 0 14px,
+    #1a1108 14px 28px
+  );
+  opacity: 0.85;
+}
+.bmob-door-l::after {
+  right: 0;
+  box-shadow: -6px 0 18px rgba(0, 0, 0, 0.65);
+}
+.bmob-door-r::after {
+  left: 0;
+  box-shadow: 6px 0 18px rgba(0, 0, 0, 0.65);
+}
+
+.bmob-seam {
+  position: absolute;
+  top: -10%;
+  bottom: -10%;
+  left: 50%;
+  width: 4px;
+  transform: translateX(-50%);
+  background: linear-gradient(180deg, transparent 0%, #ffd9a3 50%, transparent 100%);
+  box-shadow: 0 0 26px 9px rgba(255, 138, 31, 0.6);
+  z-index: 5;
+  opacity: 0;
+  mix-blend-mode: screen;
+  pointer-events: none;
+}
+
+/* GLASS BREAK at the rip moment */
+.bmob-glass {
+  position: absolute;
+  inset: 0;
+  z-index: 7;
+  pointer-events: none;
+}
+/* white impact flash at the point of fracture */
+.bmob-flash {
+  position: absolute;
+  inset: 0;
+  background: radial-gradient(circle at 50% 47%, rgba(255, 241, 212, 0.95) 0%, rgba(255, 200, 140, 0.2) 38%, transparent 68%);
+  opacity: 0;
+  mix-blend-mode: screen;
+  will-change: opacity;
+}
+.bmob-cracks {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  mix-blend-mode: screen;
+}
+.bmob-crack {
+  fill: none;
+  stroke: #ffe6bf;
+  stroke-width: 0.45;
+  stroke-linecap: round;
+  stroke-linejoin: round;
+  filter: drop-shadow(0 0 1.5px rgba(255, 215, 150, 0.85));
+}
+.bmob-shards {
+  position: absolute;
+  top: 50%;
+  left: 50%;
+  width: 0;
+  height: 0;
+}
+.bmob-shard {
+  position: absolute;
+  top: 0;
+  left: 0;
+  background: linear-gradient(135deg, rgba(255, 242, 218, 0.95) 0%, rgba(201, 170, 130, 0.55) 55%, rgba(120, 90, 60, 0.25) 100%);
+  /* clip-path supplied per-shard inline for jagged variety */
+  opacity: 0;
+  will-change: transform, opacity;
+  filter: blur(0.3px);
+  box-shadow: 0 0 6px rgba(255, 225, 170, 0.7);
+}
+
+/* intro on closed doors */
+.bmob-intro {
+  position: absolute;
+  top: 50%;
+  left: 50%;
+  transform: translate(-50%, -50%);
+  z-index: 8;
+  text-align: center;
+  pointer-events: none;
+}
+.bmob-classified {
+  font-family: var(--font-hand);
+  letter-spacing: 0.5em;
+  text-indent: 0.5em;
+  color: var(--accent);
+  font-size: 13px;
+  margin-bottom: 14px;
+  opacity: 0.85;
+}
+.bmob-instruction {
+  font-family: var(--font-display);
+  font-size: clamp(36px, 5vw, 76px);
+  line-height: 1;
+  color: var(--ink);
+  letter-spacing: 0.04em;
+  text-shadow: 0 0 16px rgba(255, 138, 31, 0.18);
+}
+
+/* WAYNE TECH HUD — spec callouts with leader lines */
+.bmob-hud {
+  position: absolute;
+  inset: 0;
+  z-index: 9;
+  opacity: 0; /* JS ramps to 1 only at the reveal (p > 0.74) */
+  pointer-events: none;
+}
+.bmob-hud-lines {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  overflow: visible;
+}
+.bmob-leader {
+  fill: none;
+  stroke: var(--accent);
+  stroke-width: 0.25;
+  stroke-linecap: round;
+  filter: drop-shadow(0 0 1px rgba(255, 138, 31, 0.7));
+  opacity: 0.85;
+  vector-effect: non-scaling-stroke;
+}
+
+.bmob-callout {
+  position: absolute;
+  display: flex;
+  flex-direction: column;
+  gap: 2px;
+  padding: 10px 14px;
+  border: 1px solid rgba(255, 138, 31, 0.35);
+  background: rgba(10, 8, 5, 0.55);
+  backdrop-filter: blur(2px);
+  font-family: var(--font-body);
+  min-width: 170px;
+  will-change: opacity, transform;
+}
+.bmob-callout::before {
+  content: "";
+  position: absolute;
+  width: 6px;
+  height: 6px;
+  border: 1px solid var(--accent);
+}
+.bmob-co-tl { top: 18%; left: 10%; }
+.bmob-co-tr { top: 18%; right: 10%; text-align: right; align-items: flex-end; }
+.bmob-co-bl { bottom: 40%; left: 10%; }
+.bmob-co-br { bottom: 40%; right: 10%; text-align: right; align-items: flex-end; }
+.bmob-co-tl::before { right: -3px; bottom: -3px; }
+.bmob-co-tr::before { left: -3px; bottom: -3px; }
+.bmob-co-bl::before { right: -3px; top: -3px; }
+.bmob-co-br::before { left: -3px; top: -3px; }
+.bmob-co-tag {
+  font-family: var(--font-hand);
+  letter-spacing: 0.3em;
+  color: var(--accent);
+  font-size: 11px;
+}
+.bmob-co-name {
+  font-family: var(--font-display);
+  color: var(--ink);
+  font-size: 20px;
+  letter-spacing: 0.04em;
+  line-height: 1;
+}
+.bmob-co-spec {
+  color: var(--ink-soft);
+  font-size: 12px;
+  letter-spacing: 0.04em;
+}
+
+/* revealed copy at end — centered plate under the car */
+.bmob-text {
+  position: absolute;
+  left: 50%;
+  bottom: 6vh;
+  transform: translateX(-50%);
+  z-index: 10;
+  max-width: 640px;
+  text-align: center;
+  pointer-events: none;
+}
+.bmob-eyebrow {
+  font-family: var(--font-hand);
+  letter-spacing: 0.4em;
+  text-transform: uppercase;
+  color: var(--accent);
+  font-size: 14px;
+  margin-bottom: 10px;
+}
+.bmob-title {
+  font-family: var(--font-display);
+  font-size: clamp(34px, 4.5vw, 64px);
+  line-height: 0.9;
+  color: var(--ink);
+}
+.bmob-copy {
+  margin: 14px auto 0;
+  color: var(--ink-soft);
+  font-size: 16px;
+  line-height: 1.7;
+  max-width: 520px;
+}
+.bmob-hint {
+  margin-top: 16px;
+  font-family: var(--font-hand);
+  letter-spacing: 0.25em;
+  text-transform: uppercase;
+  font-size: 12px;
+  color: var(--ink-soft);
+}
+
+@media (max-width: 820px) {
+  .bmob-callout { min-width: 130px; padding: 8px 10px; }
+  .bmob-co-name { font-size: 16px; }
+  .bmob-text { width: 88vw; max-width: 88vw; bottom: 4vh; }
+}

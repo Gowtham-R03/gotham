@@ -1,0 +1,28 @@
+/* ── GOTHAM AFTER DARK — Amber Gotham (warm sodium-vapor noir) ──── */
+:root {
+  /* surfaces — warm blacks */
+  --bg: #0a0805;        /* warm void black */
+  --bg-deep: #14100a;   /* recessed / gradient */
+  --surface: #1a1410;   /* panels, cards */
+  --dark: #000000;
+
+  /* ink — warm bone */
+  --ink: #f3e4ce;       /* primary text */
+  --ink-soft: #9a8c78;  /* secondary text */
+  --on-dark: #f3e4ce;
+
+  /* brand — amber + ember */
+  --accent: #ff8a1f;    /* sodium amber */
+  --ember: #e0451f;     /* hot ember */
+  --gold: #ffb84d;      /* warm highlight */
+  --stroke: #0a0805;    /* outline color for display type */
+
+  /* type */
+  --font-display: "Anton", system-ui, sans-serif;
+  --font-body: "Inter", sans-serif;
+  --font-hand: "Oswald", sans-serif;
+
+  /* atmosphere */
+  --grain-opacity: 0.32;
+  --maxw: 1280px;
+}

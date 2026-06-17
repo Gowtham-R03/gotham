@@ -1,0 +1,105 @@
+.ghero {
+  position: relative;
+  width: 100%;
+  min-height: 100vh;
+  overflow: hidden;
+  background: radial-gradient(ellipse 90% 80% at 50% 30%, #1a120a 0%, #0a0805 70%);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+
+/* layers revealed by the flashlight (sit under the veil, z < 6) */
+.ghero-skyline,
+.ghero-figure {
+  position: absolute;
+  z-index: 1;
+  pointer-events: none;
+}
+.ghero-skyline {
+  bottom: 0;
+  left: 0;
+  width: 100%;
+  height: 56%;
+  object-fit: cover;
+  object-position: center bottom;
+  opacity: 0.75;
+  filter: brightness(0.5) contrast(1.1) saturate(0.7);
+  will-change: transform;
+}
+.ghero-figure {
+  bottom: 0;
+  left: 50%;
+  transform: translateX(-50%);
+  height: 90%;
+  width: auto;
+  object-fit: contain;
+  object-position: bottom;
+  filter: brightness(0.92) contrast(1.05);
+  will-change: transform;
+}
+
+/* always-visible layers (z > 6, above the flashlight veil) */
+.ghero-rain {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  z-index: 7;
+  pointer-events: none;
+}
+.ghero-bats {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  z-index: 8;
+  pointer-events: none;
+}
+
+.ghero-copy {
+  position: relative;
+  z-index: 10;
+  text-align: center;
+  padding: 0 24px;
+  pointer-events: none;
+}
+.ghero-eyebrow {
+  font-family: var(--font-hand);
+  font-weight: 300;
+  letter-spacing: 0.55em;
+  text-indent: 0.55em;
+  font-size: clamp(11px, 1.3vw, 15px);
+  color: var(--accent);
+  margin-bottom: 14px;
+}
+.ghero-title {
+  font-family: var(--font-display);
+  font-size: clamp(56px, 12vw, 180px);
+  line-height: 0.86;
+  letter-spacing: 0.02em;
+  color: var(--ink);
+  text-shadow: 0 0 38px rgba(5, 6, 10, 0.9);
+}
+.ghero-tag {
+  margin-top: 20px;
+  font-family: var(--font-hand);
+  font-weight: 300;
+  color: var(--ink-soft);
+  font-size: clamp(12px, 1.4vw, 16px);
+  letter-spacing: 0.08em;
+}
+
+.ghero-scroll {
+  position: absolute;
+  bottom: 24px;
+  left: 50%;
+  transform: translateX(-50%);
+  z-index: 10;
+  font-family: var(--font-hand);
+  letter-spacing: 0.3em;
+  text-transform: uppercase;
+  font-size: 12px;
+  color: var(--ink-soft);
+  pointer-events: none;
+}

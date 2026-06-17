@@ -1,0 +1,180 @@
+.rmod {
+  position: fixed;
+  inset: 0;
+  z-index: 9500;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  background: radial-gradient(ellipse 90% 80% at 50% 40%, rgba(10, 8, 5, 0.92), rgba(2, 2, 4, 0.97));
+  opacity: 0; /* GSAP fades in */
+  cursor: auto; /* override the section's cursor:none */
+}
+
+.rmod-dialog {
+  position: relative;
+  display: flex;
+  align-items: center;
+  gap: clamp(24px, 5vw, 72px);
+  width: min(960px, 92vw);
+  padding: clamp(20px, 4vw, 48px);
+}
+
+.rmod-close {
+  position: absolute;
+  top: -6px;
+  right: 0;
+  background: none;
+  border: 1px solid rgba(255, 255, 255, 0.18);
+  color: var(--ink);
+  width: 40px;
+  height: 40px;
+  font-size: 16px;
+  line-height: 1;
+  cursor: pointer;
+  transition: border-color 0.2s ease, color 0.2s ease;
+}
+.rmod-close:hover {
+  border-color: var(--accent);
+  color: var(--accent);
+}
+
+/* portrait + its spotlight */
+.rmod-stage {
+  position: relative;
+  flex: 0 0 auto;
+  width: clamp(220px, 32vw, 340px);
+}
+.rmod-cone {
+  position: absolute;
+  top: -16%;
+  left: 50%;
+  transform: translateX(-50%);
+  width: 150%;
+  height: 132%;
+  background: linear-gradient(180deg, rgba(255, 240, 208, 0.28) 0%, rgba(255, 200, 140, 0.07) 52%, transparent 78%);
+  clip-path: polygon(40% 0, 60% 0, 100% 100%, 0 100%);
+  filter: blur(16px);
+  mix-blend-mode: screen;
+  pointer-events: none;
+}
+.rmod-portrait {
+  position: relative;
+  aspect-ratio: 3 / 4;
+  border: 1px solid color-mix(in srgb, var(--accent) 45%, transparent);
+  background: linear-gradient(180deg, #0d0a07 0%, #060504 100%);
+  overflow: hidden;
+  will-change: transform, filter;
+  box-shadow:
+    0 0 60px color-mix(in srgb, var(--accent) 32%, transparent),
+    inset 0 0 0 1px color-mix(in srgb, var(--accent) 30%, transparent);
+}
+.rmod-portrait img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  object-position: center top;
+}
+
+/* dossier */
+.rmod-panel {
+  flex: 1 1 auto;
+  min-width: 0;
+}
+.rmod-n {
+  display: block;
+  font-family: var(--font-hand);
+  letter-spacing: 0.4em;
+  color: var(--accent);
+  font-size: 12px;
+  margin-bottom: 10px;
+}
+.rmod-name {
+  font-family: var(--font-display);
+  font-size: clamp(40px, 6vw, 76px);
+  line-height: 0.9;
+  color: var(--ink);
+}
+.rmod-alias {
+  margin-top: 8px;
+  color: var(--ink-soft);
+  font-size: 16px;
+  letter-spacing: 0.04em;
+}
+.rmod-threat {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  margin-top: 22px;
+}
+.rmod-threat-label {
+  font-family: var(--font-hand);
+  letter-spacing: 0.3em;
+  font-size: 12px;
+  color: var(--ink-soft);
+}
+.rmod-threat-bar {
+  display: inline-flex;
+  gap: 5px;
+}
+.rmod-threat-bar i {
+  width: 26px;
+  height: 6px;
+  background: rgba(255, 255, 255, 0.1);
+  transform: skewX(-18deg);
+}
+.rmod-threat-bar i.on {
+  background: var(--accent);
+  box-shadow: 0 0 8px color-mix(in srgb, var(--accent) 70%, transparent);
+}
+.rmod-crimes {
+  list-style: none;
+  margin: 24px 0 0;
+  padding: 0;
+}
+.rmod-crimes li {
+  position: relative;
+  padding-left: 18px;
+  margin-bottom: 8px;
+  color: var(--ink);
+  font-size: 15px;
+  line-height: 1.5;
+}
+.rmod-crimes li::before {
+  content: "";
+  position: absolute;
+  left: 0;
+  top: 9px;
+  width: 6px;
+  height: 6px;
+  background: var(--accent);
+  transform: rotate(45deg);
+}
+.rmod-quote {
+  margin-top: 24px;
+  font-family: var(--font-hand);
+  font-style: italic;
+  font-size: 19px;
+  color: var(--ink);
+  opacity: 0.85;
+}
+
+@media (max-width: 760px) {
+  .rmod-dialog {
+    flex-direction: column;
+    gap: 20px;
+    text-align: center;
+  }
+  .rmod-stage {
+    width: clamp(180px, 56vw, 260px);
+  }
+  .rmod-threat,
+  .rmod-crimes li {
+    justify-content: center;
+  }
+  .rmod-crimes li {
+    padding-left: 0;
+  }
+  .rmod-crimes li::before {
+    display: none;
+  }
+}
